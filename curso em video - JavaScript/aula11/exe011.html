@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Nacionalidade</h1>
+    Diga a sua nacionalidade: <input type="text" id="nacionalidade">
+    <input type="button" value="verificar" onclick="verificar()">
+    <div id = "resultado">
+    </div>
+    <script>
+        function verificar(){
+            var nacionalidade = document.querySelector("input#nacionalidade").value.toLowerCase()
+            var resultado = document.querySelector("div#resultado")
+            if (nacionalidade == 'brasil' || nacionalidade == 'brasileiro'){
+                resultado.innerHTML = `<p>Você é <strong>brasileiro!</strong></p>`
+            } else{
+                resultado.innerHTML = "<p>Você é <strong>estrangeiro!</strong></p>"
+            }
+        }
+    </script>
+</body>
+</html>

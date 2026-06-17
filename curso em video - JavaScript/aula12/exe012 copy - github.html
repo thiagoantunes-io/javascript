@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Votação</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        #classificacao {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .verde {
+            color: green;
+        }
+
+        .laranja {
+            color: orange;
+        }
+
+        .vermelho {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Sistema de Votação</h2>
+
+        <p>Qual a sua idade?</p>
+        <input type="number" id="idade">
+
+        <br>
+
+        <button onclick="verificar()">Verificar</button>
+
+        <div id="classificacao"></div>
+    </div>
+
+    <script>
+        function verificar() {
+            let idade = Number(document.getElementById("idade").value);
+            let classificacao = document.getElementById("classificacao");
+
+            if (!idade) {
+                classificacao.innerHTML = "Digite uma idade válida!";
+                classificacao.className = "vermelho";
+            } 
+            else if (idade < 16) {
+                classificacao.innerHTML = "Não vota";
+                classificacao.className = "vermelho";
+            } 
+            else if ((idade >= 16 && idade < 18) || idade >= 65) {
+                classificacao.innerHTML = "Voto opcional";
+                classificacao.className = "laranja";
+            } 
+            else {
+                classificacao.innerHTML = "Voto obrigatório";
+                classificacao.className = "verde";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Cumprimentos</h1>
+    Digite o horário: <input type="text" id="hora">
+    <input type="button" value="Verificiar" onclick="verificar()">
+    <div id = "cumprimento"></div>
+    <script>
+        function verificar(){
+            let hora = Number(document.querySelector("input#hora").value)
+            let cumprimento = document.getElementById("cumprimento")
+            if (hora >= 12 && hora < 18){
+                cumprimento.innerHTML = "<p>Boa tarde!</p>"
+            } else if (hora >= 6 && hora < 12){
+                cumprimento.innerHTML = "<p>Bom dia!</p>"
+            } else if (hora >= 18 && hora <= 23){
+                cumprimento.innerHTML = "<p>Boa noite!</p>"
+            } else if ((hora >= 0 && hora < 6) || hora == 24){
+                cumprimento.innerHTML = "<p>Boa madrugada!</p>"
+            } else {
+                cumprimento.innerHTML = "<p>Valor inválido! Tente novamente</p>"
+            }
+        }
+    </script>
+</body>
+</html>

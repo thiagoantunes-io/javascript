@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<h1>Cumprimentos</h1>
+<body>
+    <div id = "cumprimento">
+    </div>
+    <script>
+        var agora = new Date();
+        var hora = agora.getHours();
+
+        var cumprimento = document.querySelector("div#cumprimento")
+        cumprimento.innerHTML = `Agora são <strong>${hora} horas</strong>.` 
+        if (hora >= 6 && hora < 12){
+            cumprimento.innerHTML += "<p><strong>Bom dia!</strong></p>"
+        } else if (hora >= 12 && hora <= 18) {
+            cumprimento.innerHTML += "<p><strong>Boa tarde!</strong></p>"
+        } else if (hora > 18 && hora <=23) {
+            cumprimento.innerHTML += "<p><strong>Boa noite!</strong></p>"
+        } else {
+            cumprimento.innerHTML += "<p><strong>Boa madrugada!</strong></p>"
+        } 
+    </script>
+</body>
+</html>

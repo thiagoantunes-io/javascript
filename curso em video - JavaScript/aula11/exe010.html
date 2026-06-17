@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Sistema de Multas</h1>
+    velocidade do carro: <input name="" id="txtVelocidade"> km/h
+    <input type="button" value="Verificar" onclick="calcular()">
+    <div id = "resultado">
+    </div>
+    <script>
+        function calcular(){
+            //var txtVel = document.getElementById("txtVelocidade")
+            var txtVel = document.querySelector("input#txtVelocidade")
+            var resultado = document.querySelector("div#resultado")
+            var velocidade = Number(txtVel.value)//pego o valor da caixa de texto que está como String e trasnformo em número
+            resultado.innerHTML = `<p>Sua velocidade atual é de <strong>${velocidade} km/h </strong></p>`
+            if (velocidade > 60){
+                resultado.innerHTML += "Velocidade acima do permitido! <strong>MULTADO!</strong>"
+            } else {
+                resultado.innerHTML += "Velocidade dentro do permitido!"
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Sistema de Votação</h1>
+    Qual a sua idade? <input type="number" name="" id="idade">
+    <input type="button" value="Verificar" onclick= "verificar()">
+    <div id = "classificacao">
+    </div>
+    <script>
+        function verificar(){
+            var idade = Number(document.querySelector("input#idade").value)
+            var classificacao = document.querySelector("div#classificacao")
+            if (!idade || idade < 0){
+                classificacao.innerHTML = "<p>Por favor, digite uma idade válida!</p>"
+            } else if (idade < 16){
+                classificacao.innerHTML = "<p>Menor de idade. <strong>Não Vota!</strong></p>"
+            } else if ((idade >= 16 && idade < 18) || idade >= 65){
+                classificacao.innerHTML = "<p><strong>Voto opcional!</strong></p>"
+            } else{
+                classificacao.innerHTML = "<p><strong>Voto obrigatório!</strong></p>"
+            }
+        }
+    </script>
+</body>
+</html>
