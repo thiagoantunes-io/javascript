@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font: normal 20pt Arial;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        const nome = "Thiago";
+        console.log(nome.length);
+        console.log(`Olá ${nome}! Seu nome tem ${nome.length} letras.`)
+        console.log(nome.toLowerCase());
+        console.log(nome.toUpperCase());
+
+        let n1 = 1543.5;
+        // n1 = n1.toFixed(2);
+        console.log(n1.toFixed(2).replace('.',','));
+        console.log(typeof n1);
+
+        console.log(n1.toString().replace(".",","))
+        console.log(String(n1).replace(".",","))
+
+        n1_formatado = n1.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+       console.log(n1_formatado);
+        
+    </script>
+</body>
+</html>
