@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <p>Olá, meu nome é Thiago</p>
+
+    <script>
+
+        // function saudacao() {
+        //     console.log("Olá, bem vindo!")
+        // }
+        // saudacao();
+
+        function multiplicacao(a,b) {
+            let resultado = a * b;
+            return resultado;
+        }
+
+        let resultadoFinal = multiplicacao(8,4);
+
+        console.log(`O resultado é: ${resultadoFinal}`);
+
+        const nome = prompt("Qual é o seu nome?");
+
+        document.write(`Muito prazer, ${nome}! Seu nome tem ${nome.length} letras. <br> Escrito em letra maúscula fica assim: ${nome.toUpperCase()}.<br> Escrito em letra minúscula fica assim: ${nome.toLowerCase()}`);
+        
+    </script>
+</body>
+</html>
