@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiros passos com DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Iniciando estudos com DOM</h1>
+    <p>Aqui vai o resultado</p>
+    <p>Aprendendo a usar o <strong>DOM</strong> em JavaScript</p>
+    <div>Cilque em mim</div>
+
+    <script>
+        // let p1 = document.getElementsByTagName("p")[1];
+        // console.log(p1);
+
+        let p1 = document.getElementsByTagName("p");
+        console.log(p1[1].textContent);
+        document.write(p1[1].textContent);
+        p1[0].style.color = "green";
+
+
+        let p2 = document.getElementsByTagName("p")[1];
+        p2.style.color = "pink";
+
+        // let p1 = document.getElementsByTagName("p");
+        // document.write(p1[1].innerText);
+        // document.write(p1[1].innerHTML)
+        // document.write(p1[1].textContent)
+
+        // let corpo = document.getElementsByTagName("body")[0];
+        // corpo.style.background = "darkblue";
+
+        // let corpo = document.body;
+        // corpo.style.background = "yellow";
+
+
+    </script>
+    
+</body>
+</html>
