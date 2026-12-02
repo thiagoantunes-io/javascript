@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiros passos com DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Iniciando estudos com DOM</h1>
+    <p id="principal" class="paragrafo">Aqui vai o resultado</p>
+    <p class="paragrafo">Aprendendo a usar o <strong>DOM</strong> em JavaScript</p>
+    <div name="msg">Clique em mim</div>
+
+    <script>
+        let p1 = document.getElementById("principal");
+        p1.style.backgroundColor = "green";
+        p1.textContent = "Olá, mundo";
+        document.write(p1.textContent);
+
+        let p2 = document.getElementsByClassName("paragrafo");
+        // p2[0].style.color = "darkblue";
+        // p2[1].style.color = "darkblue";
+
+        for(let i = 0; i < p2.length; i++) {
+            p2[i].style.color = "pink";
+        }
+
+        let exemplo = document.getElementsByName("msg");
+        exemplo[0].textContent = "Olá";
+        // document.write(exemplo[0].textContent);
+        exemplo[0].style.backgroundColor = "gray"
+
+
+    </script>
+    
+</body>
+</html>
