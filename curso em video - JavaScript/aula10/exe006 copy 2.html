@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id = "area"> 
+        <!--quando eu clicar no div, vai disparar o evento onclick clicar() que chama a função clicar () do JavaScript.
+        -->
+        Interaja...
+    </div>
+    <Script>
+
+        var a = document.getElementById("area")
+
+
+        a.onclick = function clicar(){ //a função clicou só vai acontecer quando eu efetivamente clicar em cima do elemento, pq eu disparei o evento onClick
+            a.innerText = "Clicou!"
+            a.style.background = "red"
+        }
+        a.onmouseenter = function entrar(){
+            a.innerText = "Entrou"
+        }
+        a.onmouseout = function sair(){
+            a.innerText = "Saiu"
+            a.style.background = "green"
+        }
+    </Script>
+</body>
+</html>

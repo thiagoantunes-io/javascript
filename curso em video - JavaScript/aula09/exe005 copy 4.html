@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiros passos com DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Iniciando estudos com DOM</h1>
+    <p id="principal" class="paragrafo">Aqui <strong>vai</strong> o resultado</p>
+    <p class="paragrafo">Aprendendo a usar o <strong>DOM</strong> em JavaScript</p>
+    <div name="msg">Clique em mim</div>
+
+    <script>
+        let seletor1 = document.querySelectorAll(".paragrafo strong");
+
+        for (let i = 0; i < seletor1.length; i++) {
+            seletor1[i].textContent = "lalala";
+        }
+
+
+    </script>
+    
+</body>
+</html>
