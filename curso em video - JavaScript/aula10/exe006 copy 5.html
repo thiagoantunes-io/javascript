@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos DOM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id = "area"> 
+        Interaja...
+    </div>
+    <Script>
+        let botao = document.querySelector("#area");
+
+        // botao.onclick = function clicar() {
+        //     botao.textContent = "Clicou!";
+        //     botao.style.backgroundColor = "red";
+        // }
+
+        botao.onclick = clicar;
+        botao.onmouseenter = entrar;
+        botao.onmouseout = sair;
+
+
+        function clicar() {
+            botao.textContent = "Clicou!";
+            botao.style.backgroundColor = "red";
+        };
+        
+        function entrar(){
+            botao.textContent = "Entrou";
+        }
+
+        function sair() {
+            botao.textContent = "Saiu";
+            botao.style.backgroundColor = "green";
+        }
+
+    </Script>
+</body>
+</html>

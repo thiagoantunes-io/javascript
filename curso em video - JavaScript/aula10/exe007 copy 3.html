@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somando Números</title>
+
+    <style>
+       input{
+        margin-bottom: 20px;
+       }
+
+    </style>
+</head>
+<body>
+   
+    <h1>Somando Valores:</h1>
+        <label for="num1">Primeiro valor:</label>
+        <input type="number" name="num1" id="num1"><br>
+
+        <label for="num2">Segunda valor:</label>
+        <input type="number" name="num2" id="num2"><br>
+        
+        <label for="resultado">Resultado: </label>
+        <input type="number" name="resultado" id="resultado" readonly>
+        
+        <button id="botao">Somar</button><br>
+
+
+        <script>
+            const campoNum1 = document.querySelector("#num1");
+            const campoNum2 = document.querySelector("#num2");
+            const campoResultado = document.querySelector("#resultado");
+            const botao = document.querySelector("#botao");
+
+            botao.addEventListener("click", function somar(){
+                const num1 = Number(campoNum1.value);
+                const num2 = Number(campoNum2.value);
+
+                const soma = num1 + num2;
+                campoResultado.value = soma;
+            })
+        </script>
+
+        
+</body>
+</html>

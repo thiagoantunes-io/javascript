@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somando Números</title>
+
+    <style>
+        body{
+            font: normal 18pt Arial;
+            width: 100px;
+        }
+        div#res{
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Somando Valores</h1>
+    <input type="number" name="txtn1" id="txtn1"> +
+    <input type="number" name="txtn2" id="txtn2">
+    <input id="botao" type="button" value="Somar">
+    <div id = "res" > Resultado: </div>
+   
+    <script>
+        const num1 = document.querySelector("#txtn1");
+        const num2 = document.querySelector("#txtn2");
+        const resultado = document.querySelector("#res");
+        const botao = document.querySelector("#botao");
+
+        botao.onclick = soma;
+
+        function soma(){
+            let total = Number(num1.value) + Number(num2.value);
+            resultado.innerHTML = total;
+        }
+    </script>
+</body>
+</html>
