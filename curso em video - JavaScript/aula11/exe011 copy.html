@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nacionalidade</title>
+</head>
+<body>
+    <h1>Sistema de Nacionalidade</h1>
+    <label for="pais">Vivendo em:</label>
+    <input type="text" name="pais" id="pais" placeholder="nome do país">
+    <button onclick="verificar()">Verificar</button>
+    <div id="resultado"></div>
+
+    <script>
+        const campoPais = document.querySelector("#pais");
+        const resultado = document.querySelector("#resultado");
+
+        function verificar() {
+            const nomePais = campoPais.value.trim().toLowerCase();
+
+           if (nomePais == ""){
+                resultado.textContent = "Valor inválido!";
+           }  else if (nomePais == "brasil" || nomePais == "brazil" || nomePais == "brasileiro") {
+                resultado.textContent = "Você é brasileiro!"
+            } else {
+                resultado.textContent = "Você é estrangeiro";
+            }
+        }
+    </script>
+    
+</body>
+</html>

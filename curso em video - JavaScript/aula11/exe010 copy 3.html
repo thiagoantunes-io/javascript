@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Sistema de multas </h1>
+    <label for="velocidade">Velocidade:</label>
+    <input type="number" name="velocidade" id="velocidade"> km/h
+    <button onclick="verificar()">Verificar</button><br>
+    <p id="resultado">Resultado: </p>   
+
+
+    <script>
+        let campoVel = document.querySelector("#velocidade");
+        let resultado = document.querySelector("#resultado");
+        
+        function verificar(){
+            let valorVel = Number(campoVel.value);
+            if (valorVel >= 60) {
+                resultado.textContent = `velocidade acima do limite. MULTADO!`;
+            } else {
+                resultado.textContent = `velocidade ok. Dirija com segurança`;
+            }
+        }
+    </script>
+</body>
+</html>
