@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Votação</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 8px;
+            margin: auto;
+            display: block;
+
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            /* margin-bottom: 10px; */
+            cursor: pointer;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .verde {
+            color: green;
+        }
+
+        .laranja {
+            color: orange;
+        }
+
+        .vermelho {
+            color: red;
+        }
+
+        .preto {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Sistema de Votação</h2>
+        <label for="idade">Qual a sua idade?</label>
+        <input type="number" name="idade" id="idade">
+        <button onclick="verificar()">Verificar</button>
+        <div id="resultado"></div>
+    </div>
+
+
+    <script>
+        const campo_idade = document.querySelector("#idade");
+        const resultado = document.querySelector("#resultado");
+        
+        function verificar(){
+            const valor_idade = Number(campo_idade.value);
+
+            if (valor_idade >= 16 && valor_idade < 18 || valor_idade >= 65) {
+                resultado.textContent = "Voto Opcional";
+                resultado.className = "laranja";
+
+            } else if (valor_idade >= 18 && valor_idade < 65) {
+                resultado.textContent = "Voto Obrigatório";
+                resultado.className = "verde";
+            } else if (valor_idade >= 0 && valor_idade < 16){
+                resultado.textContent = "Não Vota";
+                resultado.className = "vermelho";
+            } else {
+                resultado.textContent = "Valor inválido! Tente novamente";
+                resultado.className = "preto";
+            }
+        }
+    </script>
+    
+</body>
+</html>
