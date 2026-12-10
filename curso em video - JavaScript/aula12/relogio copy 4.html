@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio digita com alternancia de formato</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .container h1 {
+            font-size: 1.5rem;
+        }
+
+       #cumprimento {
+            font-weight: bold;
+        }
+
+        .laranja {
+            color: orange;
+        }
+        
+        .verde {
+            color: green;
+        }
+        
+        .azul {
+            color: blue;
+        }
+        
+        .azul-marinho {
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relógio digital</h1>
+        <p class="horario">lalala</p>
+    </div>
+
+    <script>
+        function atualizarRelogio() {
+            let agora = new Date();
+            let hora = agora.getHours().toString().padStart(2, "0");
+            let minutos = agora.getMinutes().toString().padStart(2, "0");
+            let segundos = agora.getSeconds().toString().padStart(2, "0");
+
+            let horario = document.querySelector(".horario");
+            horario.textContent = `${hora}:${minutos}:${segundos}`;
+        }
+
+        atualizarRelogio();
+        setInterval(atualizarRelogio, 1000);
+    </script>
+</body>
+</html>

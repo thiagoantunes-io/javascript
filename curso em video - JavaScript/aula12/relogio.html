@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criando um relógio digital</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .container h1 {
+            font-size: 1.5rem;
+        }
+
+       #cumprimento {
+            font-weight: bold;
+        }
+
+        .laranja {
+            color: orange;
+        }
+        
+        .verde {
+            color: green;
+        }
+        
+        .azul {
+            color: blue;
+        }
+        
+        .azul-marinho {
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relógio digital</h1>
+        <p class="horario"></p>
+        <p id="cumprimento"></p>
+    </div>
+
+    <script>
+
+        
+        function atualizarRelogio() {
+            
+            let agora = new Date();
+            let hora = agora.getHours();
+            let minutos = agora.getMinutes().toString().padStart(2, "0");
+            let segundos = agora.getSeconds().toString().padStart(2, "0");
+            
+            let cumprimento = document.querySelector("#cumprimento");
+            
+            let horario = document.querySelector(".horario");
+            horario.textContent = `${hora}:${minutos}:${segundos}`;
+
+            if (hora >= 0 && hora < 6) {
+                cumprimento.textContent = "Boa madrugada";
+                cumprimento.className = "azul-marinho";
+            } else if (hora < 12) {
+                cumprimento.textContent = "Bom dia";
+                cumprimento.className = "laranja";
+            } else if (hora < 18) {
+                cumprimento.textContent = "Boa tarde";
+                cumprimento.className = "verde";
+            } else {
+                cumprimento.textContent = "Boa noite";
+                cumprimento.className = "azul";
+            }
+        }
+        
+        atualizarRelogio();
+        setInterval(atualizarRelogio, 1000);
+    </script>
+</body>
+</html>

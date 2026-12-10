@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio digital com cumprimento e alternância de formato</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .container h1 {
+            font-size: 1.5rem;
+        }
+
+        .horario {
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+       #cumprimento {
+            font-weight: bold;
+        }
+
+        .laranja {
+            color: orange;
+        }
+        
+        .verde {
+            color: green;
+        }
+        
+        .azul {
+            color: blue;
+        }
+        
+        .azul-marinho {
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relógio digital</h1>
+        <p class="horario"></p>
+        <button id="alternar">Alterar formato</button>
+    </div>
+
+    <script>
+
+        let botao = document.querySelector("#alternar");
+        let formato24h = true;
+
+        
+        function atualizarRelogio() {
+            let agora = new Date();
+            let hora = agora.getHours();
+
+            let periodo = hora >= 12 ? "PM" : "AM";
+                
+            // Conversão para o formato de 12 horas
+
+            if (formato24h == false) {
+                hora = hora%12 || 12;
+            }
+
+            hora = hora.toString().padStart(2, "0");
+
+            let minutos = agora.getMinutes().toString().padStart(2, "0");
+            let segundos = agora.getSeconds().toString().padStart(2, "0");
+            
+            let horario = document.querySelector(".horario");
+               
+            // Apresentação do relógio
+
+            if (formato24h == true) {
+                horario.textContent = `${hora}:${minutos}:${segundos}`;
+            } else {
+                horario.textContent = `${hora}:${minutos}:${segundos} ${periodo}`;
+            }
+        }
+        
+        
+
+        botao.addEventListener("click", function formatoHora() {
+            formato24h = !formato24h;
+            atualizarRelogio();
+        });
+
+        atualizarRelogio();
+        setInterval(atualizarRelogio, 1000);
+    </script>
+</body>
+</html>
