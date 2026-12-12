@@ -36,7 +36,7 @@ article {
     padding-bottom: 20px;
 }
 
-.mensagem {
+.mensagem, .horario > span {
     font-weight: bold;
 }
 

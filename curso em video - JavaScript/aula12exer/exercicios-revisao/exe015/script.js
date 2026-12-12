@@ -3,9 +3,9 @@ function atualizarHora() {
     let hora = agora.getHours().toString().padStart(2, "0");
     let minutos = agora.getMinutes().toString().padStart(2, "0");
     let segundos = agora.getSeconds().toString().padStart(2, "0");
-    let horario = document.querySelector(".horario");
+    let horario = document.querySelector(".horario span");
 
-    horario.textContent = `Agora são ${hora}:${minutos}:${segundos}`;
+    horario.textContent = `${hora}:${minutos}:${segundos}`;
 
     let imagem = document.querySelector(".caixa-imagem img");
     let mensagem = document.querySelector(".mensagem")
@@ -14,7 +14,7 @@ function atualizarHora() {
 
     if (hora >= 0 && hora < 6) {
         imagem.src = "imagens/madrugada.jpg";
-        document.body.style.backgroundColor = "gray";
+        document.body.style.backgroundColor = "rgb(43, 42, 42)";
         mensagem.textContent = "Boa madrugada";
         mensagem.classList.add("cinza");
 
@@ -24,7 +24,7 @@ function atualizarHora() {
         mensagem.textContent = "Bom dia";
         mensagem.classList.add("azul-claro");
 
-    } else if (hora < 18) {
+    } else if (hora <= 18) {
         imagem.src = "./imagens/tarde.jpg";
         document.body.style.backgroundColor = "lightgreen";
         mensagem .textContent = "Boa tarde";

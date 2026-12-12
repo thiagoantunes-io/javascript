@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Idade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Verificador de Idade</h1>
+    </header>
+    <article>
+        <div id="visor">
+            <form action="">
+                <label for="anoNascimento">Ano de Nascimento: </label>
+                <input type="number" name="anoNascimento" id="anoNascimento" placeholder="ano de nascimento">
+                
+                <div class="radio">
+                    <p>Sexo:</p>
+                    <label for="sexoM"><input type="radio" name="sexo" id="sexoM" value="masculino"> Masculino</label>
+
+                    <label for="sexoF"><input type="radio" name="sexo" id="sexoF" value="feminino"> Feminino</label>
+                </div>
+
+                <button id="botao" type="button">Verificar</button>
+            </form>
+
+            <p class="mensagem">Preencha os dados acima para ver o resultado!</p>
+            <div class="caixa-imagem">
+                <img src="" alt="">
+            </div>
+        </div>
+        <div>
+
+        </div>
+    </article>
+    <footer>
+        <p>&copy; CursoemVídeo</p>
+    </footer>
+
+    <script>
+
+        let agora = new Date(); 
+        let ano = agora.getFullYear(); //ano atual
+        
+        let mensagem = document.querySelector(".mensagem");
+        let botao = document.querySelector("#botao");
+
+        let campoNascimento = document.querySelector("#anoNascimento") //campo do ano de nascimento
+
+        let foto = document.querySelector(".caixa-imagem img");
+
+        
+        function verificarIdade() {
+            let anoNascimento = Number(campoNascimento.value); 
+
+            if (anoNascimento == 0 || anoNascimento > ano) {
+                alert("Ano de nacscimento inválido! Tente novamente")
+            }
+                
+            let resultadoIdade = ano - anoNascimento;
+
+            let campoSexo = document.querySelector('input[name="sexo"]:checked');
+
+            if (campoSexo == null) {
+                alert("Selecione uma opcão de sexo!");
+                return;
+            }
+
+            let sexo = campoSexo.value;
+
+            if (sexo == "masculino") {
+                sexo = "homem";
+            } else if (sexo == "feminino") {
+                sexo = "mulher";
+            }
+
+            switch(sexo) {
+                case "homem":
+                    if (resultadoIdade < 13) {
+                        foto.src = "./imagens/homem-crianca.jpg";
+                    } else if (resultadoIdade < 18){
+                        foto.src = "./imagens/homem-adolescente.jpg";
+                    } else if (resultadoIdade < 65){
+                        foto.src = "./imagens/homem-adulto.jpg";
+                    } else{
+                        foto.src = "./imagens/homem-idoso.jpg";
+                    }
+                    break;
+                case "mulher":
+                    if (resultadoIdade < 13) {
+                        foto.src = "./imagens/mulher-crianca.jpg";
+                    } else if (resultadoIdade < 18){
+                        foto.src = "./imagens/mulher-adolescente.jpg";
+                    } else if (resultadoIdade < 65){
+                        foto.src = "./imagens/mulher-adulto.jpg";
+                    } else{
+                        foto.src = "./imagens/mulher-idoso.jpg";
+                    }
+
+            }
+            
+            mensagem.textContent = `Detectamos ${sexo} com ${resultadoIdade} anos`;
+        }
+
+        botao.addEventListener("click", verificarIdade);
+
+    </script>
+
+</body>
+</html>
