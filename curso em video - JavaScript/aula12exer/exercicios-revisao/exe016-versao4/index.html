@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Idade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Verificador de Idade</h1>
+    </header>
+    <article>
+        <div id="visor">
+            <form action="">
+                <label for="anoNascimento">Ano de Nascimento: </label>
+                <input type="number" name="anoNascimento" id="anoNascimento" placeholder="ano de nascimento">
+                
+                <div class="radio">
+                    <p>Sexo:</p>
+                    <label for="sexoM"><input type="radio" name="sexo" id="sexoM" value="M"> Masculino</label>
+
+                    <label for="sexoF"><input type="radio" name="sexo" id="sexoF" value="F"> Feminino</label>
+                </div>
+
+                <button id="botao" type="button">Verificar</button> 
+                <!-- por padrão a tag button é do tipo submit, ou seja, ela tenta enviar o formulário e recarregar a página, para evitar esse comportamento, já que no caso só queremos que o botão execute o JavaScript, é só alterar o type para button. Também podemos utilizar o método event.preventeDefault()-->
+            </form>
+
+            <p class="mensagem">Preencha os dados acima para ver o resultado!</p>
+            <div class="caixa-imagem">
+                <img class="foto oculto" src="" alt="">
+            </div>
+        </div>
+        <div>
+
+        </div>
+    </article>
+    <footer>
+        <p>&copy; CursoemVídeo</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
