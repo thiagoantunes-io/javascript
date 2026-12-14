@@ -47,16 +47,10 @@ function verificarIdade() {
         sexo = "mulher";
     }
 
-    if (campoNascimento != "" && sexoSelecionado != null) {
-        foto.classList.remove("oculto");
-        foto
-    }
-
     //definicão da imagem que aparecerá:
+    foto.classList.remove("oculto");
     foto.src = `./imagens/${sexo}-${faixaEtaria}.jpg`;
-
     
-
     //definicão do texto que aparecerá:
     mensagem.textContent = `Detectamos ${sexo} com ${idade} anos.`;
 }

@@ -11,7 +11,7 @@ function verificarIdade() {
     let anoNascimento = Number(campoNascimento.value);
 
     //validação do ano de nascimento:
-    if (campoNascimento == "" || anoNascimento <= 0 || anoNascimento > anoAtual) {
+    if (campoNascimento.value == "" || anoNascimento <= 0 || anoNascimento > anoAtual) {
         mensagem. textContent = "Ano de nascimento inválido! Tente novamente";
         return; //o return encerra a execução da função nesse ponto caso esse if seja verdadeiro, evitando que o programa siga sendo executado;
     }
@@ -52,6 +52,7 @@ function verificarIdade() {
             }
             break;
         }
+        foto.hidden = false;
 
     if (sexo == "M") {
         sexo = "homem";
