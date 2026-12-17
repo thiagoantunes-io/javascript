@@ -17,6 +17,7 @@
                     <input type="number" name="numInicio" id="numInicio">
                 </label>
                 
+
                 <label for="numFim">Fim:
                     <input type="number" name="numFim" id="numFim">
                 </label>
@@ -51,28 +52,29 @@
             let valorFim = Number(campoFim.value);
             let valorPasso = Number(passo.value);
 
+            alerta.textContent = ""; //cada nova execução começa sem mensagens antigas no alerta (ou seja, limpa o conteúdo de alerta)
 
-            if (campoInicio.value.length == 0 || campoFim.value.length == 0) { //ampoInicio.value == ""
+            if (campoInicio.value.length == 0 || campoFim.value.length == 0) { //campoInicio.value == "" OU campoInicio.value.trim() == ""
                 mensagem.textContent = 'Campo vazio. Impossível contar!';
                 return; //o return encerra a execução da função nesse ponto caso esse if seja verdadeiro, evitando que o programa siga sendo executado;
-            } else if (valorPasso == 0) {
+            } else if (valorPasso <= 0) {
                 alerta.textContent = 'Passo vazio! Considerando PASSO 1';
                 valorPasso = 1;
             }
 
             mensagem.textContent = 'Contando:';
 
-            let i = 0;
-
+            //contagem crescente
             if (valorInicio < valorFim) {
-                for (i = valorInicio; i <= valorFim; i += valorPasso) {
+                for (let i = valorInicio; i <= valorFim; i += valorPasso) {
                 mensagem.textContent += `${i} 👉 `;
                 }
                 if (i >= valorFim) {
                     mensagem.textContent += `🏁`;
                 }
             } else {
-                for (i = valorInicio; i >= valorFim; i -= valorPasso) {
+            //contagem decrescente
+                for (let i = valorInicio; i >= valorFim; i -= valorPasso) {
                 mensagem.textContent += `${i} 👉`;
                 }
                 if (i <= valorFim) {
@@ -82,6 +84,5 @@
         }
         botao.addEventListener("click", contar);
     </script>
-
 </body>
 </html>

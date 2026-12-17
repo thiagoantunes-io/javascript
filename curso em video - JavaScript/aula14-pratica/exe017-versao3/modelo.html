@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Contagem</h1>
+    </header>
+    <section>
+        <div>
+            <form action="">
+                <label for="numInicio">Início:
+                    <input type="number" name="numInicio" id="numInicio">
+                </label>
+                
+
+                <label for="numFim">Fim:
+                    <input type="number" name="numFim" id="numFim">
+                </label>
+                <label for="passo"> Passo:
+                    <input type="number" name="passo" id="passo">
+                    <span class="alerta"></span>
+                </label>
+                <button id="botao" type="button">Contar</button>
+            </form>
+        </div>
+        <div>
+            <p class="mensagem">Preparando a contagem...</p>
+        </div>
+    </section>
+    <footer>
+        <p>&copy;CursoemVídeo</p> 
+    </footer>
+    <!-- <script src="script.js"></script> -->
+    
+    <script>
+        const botao = document.querySelector("#botao");
+        const campoInicio = document.querySelector("#numInicio");
+        const campoFim = document.querySelector("#numFim");
+        const passo = document.querySelector("#passo");
+
+        const alerta = document.querySelector(".alerta");
+        const mensagem = document.querySelector(".mensagem");
+
+
+        function contar(){
+            let valorInicio = Number(campoInicio.value);
+            let valorFim = Number(campoFim.value);
+            let valorPasso = Number(passo.value);
+
+            alerta.textContent = ""; //cada nova execução começa sem mensagens antigas no alerta (ou seja, limpa o conteúdo de alerta)
+
+            if (campoInicio.value.length == 0 || campoFim.value.length == 0) { //campoInicio.value == "" OU campoInicio.value.trim() == ""
+                mensagem.textContent = 'Campo vazio. Impossível contar!';
+                return; //o return encerra a execução da função nesse ponto caso esse if seja verdadeiro, evitando que o programa siga sendo executado;
+            } else if (valorPasso <= 0) {
+                alerta.textContent = 'Passo vazio! Considerando PASSO 1';
+                valorPasso = 1;
+            }
+
+            mensagem.textContent = `Contando:\n`;
+
+            //contagem crescente
+            if (valorInicio < valorFim) {
+                for (let i = valorInicio; i <= valorFim; i += valorPasso) {
+                mensagem.textContent += `${i} \u{1F449} `;
+                }
+            } else {
+            //contagem decrescente
+                for (let i = valorInicio; i >= valorFim; i -= valorPasso) {
+                mensagem.textContent += `${i} \u{1F449} `;
+                }
+            } 
+            
+            mensagem.textContent += `\u{1F3C1}`;
+        }
+
+        botao.addEventListener("click", contar);
+    </script>
+</body>
+</html>
