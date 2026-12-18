@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Tabuada</h1>
+    </header>
+    <section>
+        <div>
+            <form action="">
+                <label for="numero">Número:
+                    <input type="number" name="numero" id="numero">
+                </label>
+                    <button type="button" onclick="calcular()">Gerar Tabuada</button>
+
+                    <textarea name="resultado" id="resultado" cols="26" rows="11" placeholder="Digite um número acima"></textarea>
+            </form>
+        </div>
+        <div>
+
+        </div>
+    </section>
+    <footer>
+        <p>&copy;CursoemVídeo</p> 
+    </footer>
+    <!-- <script src="script.js"></script> -->
+
+     <script>
+        const campoNumero = document.querySelector("#numero");
+        const resultado = document.querySelector("#resultado");
+
+        function calcular() {
+            let valorNumero = Number(campoNumero.value);
+
+            resultado.textContent = "";
+
+            if (campoNumero.value == "") {
+                resultado.textContent = "Campo Vazio! Digite um valor";
+                return
+            } else {
+                for (let i = 0; i <= 10; i+=1) {
+                    let total = valorNumero * i;
+                    resultado.textContent += `${valorNumero} X ${i} = ${total}\n`;
+                }
+            }
+        }
+     </script>
+</body>
+</html>

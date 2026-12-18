@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Tabuada</h1>
+    </header>
+    <section>
+        <div>
+            <form action="">
+                <label for="numero">Número:
+                    <input type="number" name="numero" id="numero">
+                </label>
+                    <button type="button" onclick="calcular()">Gerar Tabuada</button>
+
+                    <select name="" id="resultado" size="12">
+                        <option value="" id="mensagem">Digite um número acima</option>
+                    </select>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <p>&copy;CursoemVídeo</p> 
+    </footer>
+    <!-- <script src="script.js"></script> -->
+
+     <script>
+        const campoNumero = document.querySelector("#numero");
+        const resultado = document.querySelector("#resultado");
+        let mensagem = document.querySelector("#mensagem");
+
+        function calcular() {
+            let valorNumero = Number(campoNumero.value);
+
+            resultado.innerHTML = "";
+
+            if (campoNumero.value == "") {
+                let item = document.createElement("option");
+                item.textContent = "Campo Vazio! Digite um valor acima";
+                resultado.appendChild(item);
+                return;
+            }
+
+            mensagem = document.createElement("option");
+            mensagem.textContent = "Resultado:";
+            resultado.appendChild(mensagem);
+
+            for (let i = 0; i <= 10; i++) {
+                let total = valorNumero * i;
+
+                let item = document.createElement("option");
+                item.setAttribute("value", `v${i}`);  // item.value = `v${i}`
+                
+                item.textContent = `${valorNumero} X ${i} = ${total}`;
+                resultado.appendChild(item);
+            }
+        }
+     </script>
+</body>
+</html>
