@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Numeros</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Analisador de Números</h1>
+    </header>
+    <section>
+        <div>
+            <form action="">
+                <label for="num"> Número (entre 1 e 100): 
+                    <input type="number" name="num" id="num">
+                </label>
+                <button type="button" id="add" onclick="adicionar()">Adicionar</button>
+
+                <select name="visor" id="visor" size="5">
+                    <!-- <option value=""></option> -->
+                </select>
+
+                <button type="button" id="fim" onclick="finalizar()">Finalizar</button>
+            </form>
+        </div>
+
+        <div id="mensagem">
+        </div>
+
+    </section>
+    <footer>
+        <p>&copy;CursoemVídeo</p> 
+    </footer>
+    <!-- <script src="script.js"></script> -->
+
+    <script>
+        const campoNum = document.querySelector('#num');
+        const visor = document.querySelector('#visor');
+        const mensagem = document.querySelector('#mensagem');
+
+        let vetor = [];
+
+        function adicionar() {
+
+            let valor = Number(campoNum.value);
+
+            mensagem.textContent = '';
+
+            if (campoNum.value == "") {
+                mensagem.textContent = 'Campo vazio! Preencha com o valor';
+                return;
+            } else if (valor < 1 || valor > 100){
+                mensagem.textContent = 'Valor inválido! Tente novamente';
+                campoNum.value = "";
+                return;
+            } else {
+                vetor.push(valor);
+
+                let opcao = document.createElement('option');
+                opcao.innerHTML = `Valor ${valor} foi adicionado`;
+                visor.appendChild(opcao);
+
+                console.log(vetor);
+                campoNum.value = "";
+            }
+        }
+
+        function finalizar() {
+
+            //validação que verifica se existem números cadastrados
+            if (vetor.length == 0) {
+                mensagem.textContent = 'Adicione valores antes de finalizar!'
+                return;
+            }
+
+            mensagem.innerHTML += `Ao todo, temos ${vetor.length} números cadastrados. <br>`;
+
+            let maior = vetor[0];
+            let menor = vetor[0];
+            let soma = 0;
+
+            for (let cont = 0; cont < vetor.length; cont++) {
+                if (vetor[cont] > maior) {
+                    maior = vetor[cont]
+                }
+                if (vetor[cont] < menor) {
+                    menor = vetor[cont];
+                }
+                soma = soma + vetor[cont];
+            }
+
+            let media = soma/vetor.length;
+            mensagem.innerHTML += `O maior valor é ${maior}.<br>`; 
+            mensagem.innerHTML += `O menor valor informado foi ${menor}.<br>`;
+            mensagem.innerHTML += `Somando todos os valores, temos ${soma}.<br>`;
+            mensagem.innerHTML += `A média do valores digitados é ${media}.`;
+        }
+    </script>
+</body>
+</html>
