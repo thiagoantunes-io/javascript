@@ -25,6 +25,13 @@ function adicionar() {
         campoNum.value = "";
         return;
     } else {
+        for (let cont = 0; cont < vetor.length; cont++) {
+            if (valor == vetor[cont]) {
+                mensagem.textContent = 'Esse valor já existe! Digite outro.';
+                return
+            }
+        }
+
         vetor.push(valor);
 
         let opcao = document.createElement('option');

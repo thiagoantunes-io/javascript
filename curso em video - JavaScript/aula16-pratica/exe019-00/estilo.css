@@ -21,3 +21,18 @@ footer {
     text-align: center;
     font-style: italic;
 }
+
+#flista{
+    width: 150px;
+}
+
+#res {
+    display: block;
+    margin-top: 20px;
+}
+
+input[value="Finalizar"] {
+    display: block;
+    margin-top: 20px;
+}
+

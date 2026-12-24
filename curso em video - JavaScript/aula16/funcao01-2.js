@@ -11,3 +11,7 @@ function parImpar(n) {
 let resultado = parImpar(11);
 
 console.log(resultado);
+
+console.log('----------');
+
+console.log(parImpar(8));
