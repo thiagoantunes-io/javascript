@@ -76,7 +76,7 @@ function finalizar() {
     mensagem.innerHTML += `O maior valor é ${maior}.<br>`; 
     mensagem.innerHTML += `O menor valor informado foi ${menor}.<br>`;
     mensagem.innerHTML += `Somando todos os valores, temos ${soma}.<br>`;
-    mensagem.innerHTML += `A média do valores digitados é ${media}.`;
+    mensagem.innerHTML += `A média do valores digitados é ${media.toFixed(2)}.`;
 
     finalizado = true;
 }

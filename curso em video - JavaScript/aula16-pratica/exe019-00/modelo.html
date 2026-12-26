@@ -75,7 +75,7 @@
             res.textContent = "";
 
             if (valores.length == 0) {
-                res.textContent = 'Adicione pelo menos valor.';
+                res.textContent = 'Adicione pelo menos um valor.';
                 return;
             }
 
@@ -99,7 +99,7 @@
             res.innerHTML+= `O maior valor informado foi ${maior}.<br>`
             res.innerHTML+= `O menor valor informado foi ${menor}.<br>`
             res.innerHTML+= `Somando todos os valores, temos ${soma}.<br>`
-            res.innerHTML+= `A média dos valores digitados é ${media}.<br>`
+            res.innerHTML+= `A média dos valores digitados é ${media.toFixed(2)}.<br>`
         }
     </script>
 </body>
