@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 03</title>
+</head>
+<body>
+    <form action="">
+        <label for="nome">Nome: </label>
+        <input type="text" name="nome" id="nome">
+
+        <label for="salario">Salário: </label>
+        <input type="number" name="salario" id="salario">
+
+        <button type="button" id="botao">Verificar</button>
+    </form>
+
+    <div id="resultado">
+
+    </div>
+    <script>
+        const campoNome = document.querySelector('#nome');
+        const campoSalario = document.querySelector('#salario');
+        const botao = document.querySelector("#botao");
+        const resultado = document.querySelector("#resultado");
+
+        function verificar() {
+            
+            let nome = campoNome.value;
+            let salario = Number(campoSalario.value);
+
+            if (nome.length == 0) {
+                resultado.innerHTML = "Preecha o campo de nome!";
+                return;
+            }
+
+            if (campoSalario.value == "") { //campoSalario.value.length == 0
+                resultado.innerHTML = "Preencha o campo de salário!";
+                return;
+            } else if (salario < 0 ) {
+                resultado.innerHTML = "Valor inválido! Tente novamente";
+                return;
+            } else if (!Number.isFinite(salario)) {
+                resultado.innerHTML = "Informe um salário válido!";
+                return;
+            }
+            
+            const salarioFormatado = salario.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            resultado.innerHTML = '';
+
+            resultado.innerHTML += `<p>Nome do Funcionário: ${nome}</p>`;
+            resultado.innerHTML += `<p>Salário: ${salarioFormatado}</p>`;
+            resultado.innerHTML += `<p>O funcionário ${nome} tem um salário de ${salarioFormatado} em junho.</p>`;
+        }
+
+        botao.addEventListener("click", verificar);
+
+    </script>
+</body>
+</html>

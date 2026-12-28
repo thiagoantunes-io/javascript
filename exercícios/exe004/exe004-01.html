@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 04</title>
+</head>
+<body>
+    <form action="">
+        <label for="num1">Primeiro valor: </label>
+        <input type="number" name="num1" id="num1"> <br><br>
+        <label for="num2">Segundo valor: </label>
+        <input type="number" name="num2" id="num2">
+        <button type="button" id="botao" onclick="somar()">Somar</button>
+
+        <div class="resultado">
+
+        </div>
+    </form>
+
+    <script>
+        const campoNum1 = document.querySelector('#num1');
+        const campoNum2 = document.querySelector('#num2');
+        // const botao = document.querySelector('#botao');
+        const resultado = document.querySelector('.resultado'); 
+
+        function somar() {
+            let num1 = Number(campoNum1.value);
+            let num2 = Number(campoNum2.value);
+
+            if (campoNum1.value === '' || campoNum2.value === '') {
+                resultado.textContent = 'Campo vazio! Preencha com um valor.';
+                return;
+            } else {
+                let soma = num1 + num2;
+                resultado.textContent = `A soma entre ${num1} e ${num2} é igual a ${soma}`;
+            }
+        }
+
+
+        // botao.addEventListener("click", somar);
+
+    </script>
+</body>
+</html>
