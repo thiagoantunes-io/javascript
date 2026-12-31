@@ -21,7 +21,13 @@ console.log(filme.diretor + " - " + filme.nome);
 
 const texto = document.querySelector('p');
 
+
+// const texto = {
+//     innerHTML: "Esse texto."
+// }
+
 console.log(texto.innerHTML);
+
 
 console.log("----------------")
 
@@ -33,3 +39,15 @@ console.log(nome.length)
 
 console.log(typeof ano)
 
+console.log('----------------');
+
+console.log (livro.ano, livro.autor.length, livro.nome.toLocaleUpperCase())
+
+
+const decimal = 223.4;
+
+
+console.log(decimal.toFixed() + 3)
+console.log(decimal)
+
+console.log(decimal.toString().length)
